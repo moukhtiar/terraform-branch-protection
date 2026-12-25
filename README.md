@@ -21,16 +21,16 @@ In the exercise scenario, broken Terraform code was pushed straight to `main` an
 ## Evidence
 
 ### Direct push blocked (`TF402455`)
-![Direct push to main rejected](evidence/Push-rejected_2.png)
+![Direct push to main rejected](evidence/Push-rejected.png)
 
 ### Branch protection enabled on `main`
 ![Main branch protected badge](evidence/main-protected.png)
 
 ### PR #1: Pipeline added and passed
-![PR 1 passed and merged](evidence/PR_2.png)
+![PR 1 passed and merged](evidence/PR.png)
 
 ### PR #2: Installer rate-limit failure (`exit code 2`)
-![PR 2 failed at Install OpenTofu](evidence/failed%20PR_2.png)
+![PR 2 failed at Install OpenTofu](evidence/failed%20PR.png)
 
 ### PR #3: Formatting check failure (`exit code 3`)
 ![Local tofu fmt -check exit code 3](evidence/error3-cli.png)
