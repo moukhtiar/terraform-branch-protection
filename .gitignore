@@ -1,0 +1,10 @@
+# Local Terraform cache and lock/state artifacts
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+
+# Crash logs
+crash.log
+crash.*.log

@@ -1,0 +1,24 @@
+trigger: none
+
+pr:
+  branches:
+    include:
+      - main
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+  - script: |
+      set -e
+      curl -fsSL https://get.opentofu.org/install-opentofu.sh -o install-opentofu.sh
+      chmod +x install-opentofu.sh
+      ./install-opentofu.sh --install-method standalone --opentofu-version 1.9.0
+    displayName: Install OpenTofu
+
+  - script: |
+      set -e
+      tofu init -backend=false -input=false
+      tofu fmt -check -recursive -diff
+      tofu validate
+    displayName: OpenTofu fmt and validate
